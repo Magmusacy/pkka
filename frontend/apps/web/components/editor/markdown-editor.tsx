@@ -67,7 +67,6 @@ function hasText(html: string) {
   return Boolean(new DOMParser().parseFromString(html, "text/html").body.textContent?.trim());
 }
 
-/** Text copied from a web page carries that page's pictures; only uploaded pictures belong in ours. */
 function withoutPictures(html: string) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("img, picture").forEach((picture) => picture.remove());
