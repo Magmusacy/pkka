@@ -89,8 +89,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0(@types/react-dom@19.2.3(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react-native-web@0.21.2(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react-native@0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
       '@swmansion/react-native-bottom-sheet':
-        specifier: 0.16.2
-        version: 0.16.2(react-native@0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
+        specifier: 0.17.1
+        version: 0.17.1(react-native@0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
       '@tanstack/react-form':
         specifier: ^1.33.0
         version: 1.33.0(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -3120,8 +3120,8 @@ packages:
   '@swc/helpers@0.5.15':
     resolution: {integrity: sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g==}
 
-  '@swmansion/react-native-bottom-sheet@0.16.2':
-    resolution: {integrity: sha512-E4PnJxM6q/L6Y5zaugGhGx+ObkbuoNmF8LLSbKAyBUkcE2Cn8/estH1GVYxJYMxQwYVz7RY4GZ9ownlAcGLJUg==}
+  '@swmansion/react-native-bottom-sheet@0.17.1':
+    resolution: {integrity: sha512-WVEV5yPje8gW8TB7tTjUhdw+2u3XqYa4mLA31jqMzANl9AI0hd2SWbZ0uJXo1LH7KO88nMVKUmfs13RpHdpZUg==}
     peerDependencies:
       react: 19.2.0
       react-native: '>=0.76.0'
@@ -11807,7 +11807,7 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@swmansion/react-native-bottom-sheet@0.16.2(react-native@0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)':
+  '@swmansion/react-native-bottom-sheet@0.17.1(react-native@0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)':
     dependencies:
       react: 19.2.0
       react-native: 0.83.10(@babel/core@7.29.0)(@types/react@19.2.18)(react@19.2.0)
