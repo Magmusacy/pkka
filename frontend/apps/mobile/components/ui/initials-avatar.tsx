@@ -11,6 +11,7 @@ const SIZES = {
 };
 
 export const AVATAR_BOX_SIZES = {
+  xs: SIZES.xs.box,
   md: SIZES.md.box,
   lg: SIZES.lg.box,
   xl: SIZES.xl.box,

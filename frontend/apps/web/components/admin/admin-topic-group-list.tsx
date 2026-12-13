@@ -67,7 +67,7 @@ function AdminTopicGroupMembers({ groupId }: { groupId: string }) {
               href={`${ADMIN_ALUMNI_PATH}/${member.id}`}
               className="hover:bg-foreground/10 focus-visible:ring-ring flex items-center gap-2 rounded-md px-1.5 py-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
-              <Avatar fallback={name} alt="" size="sm" />
+              <Avatar src={member.avatarUrl ?? undefined} fallback={name} alt="" size="sm" />
               <span title={name} className="card-preview text-foreground text-sm font-medium">
                 {name}
               </span>

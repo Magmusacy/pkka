@@ -187,6 +187,19 @@ class TopicGroupMembershipEndpointTest {
     }
 
     @Test
+    void membersSeeEachOthersPicturesExceptOfThoseWhoHideTheirName() throws Exception {
+        anna.setAvatarKey("https://cdn.example/anna.png");
+        piotr.setAvatarKey("https://cdn.example/piotr.png");
+        piotr.setShowName(false);
+        join(piotr).andExpect(status().isNoContent());
+
+        members(JwtTestSupport.asVerifiedAlumn(anna.getKeycloakId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].avatarUrl").value("https://cdn.example/anna.png"))
+                .andExpect(jsonPath("$[1].avatarUrl").doesNotExist());
+    }
+
+    @Test
     void onlyMembersGetTheLinkToTheDiscordChannel() throws Exception {
         jdbcTemplate.update("DELETE FROM discord_settings");
         jdbcTemplate.update("INSERT INTO discord_settings (guild_id) VALUES (?)", "111");
@@ -215,6 +228,7 @@ class TopicGroupMembershipEndpointTest {
     @Test
     void clubAdminSeesTheMembersWithTheirNamesWithoutTheAlumnRole() throws Exception {
         piotr.setShowName(false);
+        piotr.setAvatarKey("https://cdn.example/piotr.png");
         userRepository.save(piotr);
         join(piotr).andExpect(status().isNoContent());
 
@@ -225,6 +239,7 @@ class TopicGroupMembershipEndpointTest {
                 .andExpect(jsonPath("$[0].coordinator").value(true))
                 .andExpect(jsonPath("$[1].firstName").value("Piotr"))
                 .andExpect(jsonPath("$[1].lastName").value("Zieliński"))
+                .andExpect(jsonPath("$[1].avatarUrl").value("https://cdn.example/piotr.png"))
                 .andExpect(jsonPath("$[1].coordinator").value(false));
     }
 

@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pl.edu.agh.backend.infrastructure.discord.DiscordGroupChannels;
 import pl.edu.agh.backend.infrastructure.discord.DiscordGuildSettings;
 import pl.edu.agh.backend.infrastructure.discord.DiscordGuildSettingsRepository;
+import pl.edu.agh.backend.storage.StorageService;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +20,7 @@ public class AdminTopicGroupService {
 
     private final TopicGroupRepository topicGroupRepository;
     private final TopicGroupMembershipRepository membershipRepository;
+    private final StorageService storageService;
     private final TopicGroupDiscordLinker discordLinker;
     private final DiscordGroupChannels discordGroupChannels;
     private final DiscordGuildSettingsRepository guildSettings;
@@ -55,7 +57,9 @@ public class AdminTopicGroupService {
                 topicGroupRepository.findWithCoordinatorById(groupId).orElseThrow(TopicGroupNotFoundException::new);
         return membershipRepository.findByGroupIdOrderByJoinedAtAsc(groupId).stream()
                 .map(membership -> TopicGroupMemberResponse.fromIncludingHiddenName(
-                        membership, group.isCoordinatedBy(membership.getUser().getId())))
+                        membership,
+                        group.isCoordinatedBy(membership.getUser().getId()),
+                        storageService.resolveUrl(membership.getUser().getAvatarKey())))
                 .toList();
     }
 

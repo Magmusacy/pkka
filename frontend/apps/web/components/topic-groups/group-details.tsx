@@ -25,7 +25,7 @@ function MemberItem({ member }: { member: TopicGroupMemberResponse }) {
         href={`/dashboard/alumni/${member.id}`}
         className="hover:bg-muted focus-visible:ring-ring flex items-center gap-3 p-3 focus-visible:ring-2 focus-visible:outline-none"
       >
-        <Avatar fallback={name} alt="" size="md" />
+        <Avatar src={member.avatarUrl ?? undefined} fallback={name} alt="" size="md" />
         <span className="text-foreground min-w-0 font-semibold">{name}</span>
         {member.coordinator ? <CoordinatorBadge label="Koordynator" /> : null}
       </Link>

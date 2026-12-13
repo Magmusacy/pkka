@@ -18,6 +18,7 @@ import pl.edu.agh.backend.infrastructure.discord.DiscordGuildSettings;
 import pl.edu.agh.backend.infrastructure.discord.DiscordGuildSettingsRepository;
 import pl.edu.agh.backend.security.Caller;
 import pl.edu.agh.backend.security.Roles;
+import pl.edu.agh.backend.storage.StorageService;
 import pl.edu.agh.backend.user.CallerUserService;
 import pl.edu.agh.backend.user.User;
 
@@ -28,6 +29,7 @@ public class TopicGroupService {
 
     private final TopicGroupRepository topicGroupRepository;
     private final TopicGroupMembershipRepository membershipRepository;
+    private final StorageService storageService;
     private final CallerUserService callerUserService;
     private final DiscordGuildSettingsRepository guildSettings;
     private final ApplicationEventPublisher eventPublisher;
@@ -92,7 +94,9 @@ public class TopicGroupService {
         }
         return membershipRepository.findByGroupIdOrderByJoinedAtAsc(groupId).stream()
                 .map(membership -> TopicGroupMemberResponse.from(
-                        membership, group.isCoordinatedBy(membership.getUser().getId())))
+                        membership,
+                        group.isCoordinatedBy(membership.getUser().getId()),
+                        storageService.resolveUrl(membership.getUser().getAvatarKey())))
                 .toList();
     }
 
