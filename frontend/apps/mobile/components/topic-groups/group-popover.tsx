@@ -2,8 +2,8 @@ import { DiscordBanner } from "@/components/topic-groups/discord-banner";
 import { CoordinatorPill, MutedPill } from "@/components/topic-groups/pills";
 import { useToggleMembership } from "@/components/topic-groups/use-toggle-membership";
 import { Button } from "@/components/ui/button";
-import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { Text } from "@/components/ui/text";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { useAuth } from "@/lib/auth-context";
 import { useThemeColors } from "@/lib/theme";
 import {
@@ -141,7 +141,11 @@ export function GroupPopover({ group, onClose }: GroupPopoverProps) {
                   onPress={() => openProfile(coordinator.id)}
                   className="flex-row items-center gap-3 active:opacity-70"
                 >
-                  <InitialsAvatar name={topicGroupMemberName(coordinator)} size="xs" />
+                  <UserAvatar
+                    imageUrl={coordinator.avatarUrl}
+                    name={topicGroupMemberName(coordinator)}
+                    size="xs"
+                  />
                   <View className="flex-1">
                     <Text className="text-muted-foreground text-xs">Koordynator</Text>
                     <View className="flex-row items-center gap-2">
@@ -203,7 +207,11 @@ export function GroupPopover({ group, onClose }: GroupPopoverProps) {
                           onPress={() => openProfile(member.id)}
                           className="min-h-11 flex-row items-center gap-3 active:opacity-70"
                         >
-                          <InitialsAvatar name={topicGroupMemberName(member)} size="xs" />
+                          <UserAvatar
+                            imageUrl={member.avatarUrl}
+                            name={topicGroupMemberName(member)}
+                            size="xs"
+                          />
                           <Text className="text-foreground flex-1 text-sm font-medium">
                             {topicGroupMemberShortName(member)}
                           </Text>

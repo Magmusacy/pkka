@@ -71,7 +71,7 @@ public class AlumniService {
             Integer graduationYearTo,
             Pageable pageable) {
         return findAlumni(query, tagIds, mentor, graduationYearFrom, graduationYearTo, true, pageable)
-                .map(AdminAlumniListItemResponse::from);
+                .map(user -> AdminAlumniListItemResponse.from(user, avatarUrl(user)));
     }
 
     public AlumniProfileResponse getProfile(UUID id, Caller caller) {
@@ -81,7 +81,8 @@ public class AlumniService {
     }
 
     public AdminAlumniProfileResponse getProfileForAdmin(UUID id) {
-        return AdminAlumniProfileResponse.from(findAlumnus(id), educationOf(id));
+        User alumnus = findAlumnus(id);
+        return AdminAlumniProfileResponse.from(alumnus, educationOf(id), avatarUrl(alumnus));
     }
 
     // Map the page inside this transaction: the DTOs read user.getTags(), which is lazy.
