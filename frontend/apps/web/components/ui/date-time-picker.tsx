@@ -58,7 +58,8 @@ export function DateTimePicker({
   const selected = parseValue(value);
   const time = selected ? format(selected, "HH:mm") : undefined;
   // A time saved before the picker existed may sit between slots: keep it choosable.
-  const slots = time && !SLOTS.includes(time) ? [...SLOTS, time].sort() : SLOTS;
+  const slots =
+    time && !SLOTS.includes(time) ? [...SLOTS, time].sort((a, b) => a.localeCompare(b)) : SLOTS;
   const selectedSlot = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
