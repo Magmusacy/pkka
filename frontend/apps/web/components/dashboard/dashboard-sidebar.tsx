@@ -244,7 +244,7 @@ export function DashboardSidebar() {
         href={AGH_PRIVACY_NOTICE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-muted-foreground hover:text-foreground mt-auto hidden items-center gap-1 px-7 pt-4 pb-6 text-xs hover:underline md:flex"
+        className="text-muted-foreground hover:text-foreground mt-auto hidden items-center gap-1 px-4 pt-4 pb-6 text-xs whitespace-nowrap hover:underline md:flex"
       >
         Ochrona danych osobowych
         <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
