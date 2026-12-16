@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { DateTimePicker } from "@/components/ui/date-time-picker";
 
 const REOPEN_DAYS = 7;
 
@@ -153,14 +153,13 @@ export function SurveyAvailabilityActions({ survey }: { survey: AdminSurveyRespo
           </AlertDialogHeader>
           <div className="space-y-2">
             <Label htmlFor="survey-availability-ends-at">Termin zakończenia</Label>
-            <Input
+            <DateTimePicker
               id="survey-availability-ends-at"
-              type="datetime-local"
               value={endsAt}
               aria-invalid={deadlineIssue !== null}
               aria-describedby={deadlineIssue ? "survey-availability-issue" : undefined}
-              onChange={(changeEvent) => {
-                setEndsAt(changeEvent.target.value);
+              onChange={(next) => {
+                setEndsAt(next);
                 setDeadlineIssue(null);
               }}
             />

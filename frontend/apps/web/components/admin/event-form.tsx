@@ -35,6 +35,7 @@ import { PageHeader } from "@/components/content/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DateTimePicker } from "@/components/ui/date-time-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -361,21 +362,11 @@ export function EventForm({ event }: EventFormProps) {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="event-starts-at">Start</Label>
-                  <Input
-                    id="event-starts-at"
-                    type="datetime-local"
-                    value={startsAt}
-                    onChange={(changeEvent) => setStartsAt(changeEvent.target.value)}
-                  />
+                  <DateTimePicker id="event-starts-at" value={startsAt} onChange={setStartsAt} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="event-ends-at">Koniec</Label>
-                  <Input
-                    id="event-ends-at"
-                    type="datetime-local"
-                    value={endsAt}
-                    onChange={(changeEvent) => setEndsAt(changeEvent.target.value)}
-                  />
+                  <DateTimePicker id="event-ends-at" value={endsAt} onChange={setEndsAt} />
                 </div>
               </div>
               <div className="space-y-2">
@@ -520,11 +511,12 @@ export function EventForm({ event }: EventFormProps) {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="event-registration-closes-at">Zamknięcie zapisów</Label>
-                <Input
+                <DateTimePicker
                   id="event-registration-closes-at"
-                  type="datetime-local"
+                  clearable
+                  placeholder="Do końca wydarzenia"
                   value={registrationClosesAt}
-                  onChange={(changeEvent) => setRegistrationClosesAt(changeEvent.target.value)}
+                  onChange={setRegistrationClosesAt}
                 />
               </div>
             </Card>

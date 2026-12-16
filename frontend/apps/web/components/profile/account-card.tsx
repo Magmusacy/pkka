@@ -1,5 +1,6 @@
 import { SectionTitle } from "@/components/content/section-title";
 import { DeleteAccount } from "@/components/profile/delete-account";
+import { PrivacyNoticeLink } from "@/components/profile/privacy-notice-link";
 import { ManageAccount } from "@/components/profile/manage-account";
 import { Card } from "@/components/ui/card";
 
@@ -17,6 +18,8 @@ export function AccountCard({
       {showTitle ? <SectionTitle>Konto</SectionTitle> : null}
       <div className="flex flex-col">
         <ManageAccount returnPath={returnPath} />
+        <div className="bg-foreground/10 mx-2 h-px" />
+        <PrivacyNoticeLink />
         <div className="bg-foreground/10 mx-2 h-px" />
         <DeleteAccount accountEmail={accountEmail} />
       </div>
