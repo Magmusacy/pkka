@@ -1,6 +1,5 @@
 import { storageStatePath } from "../../env";
 import { requestTopicGroup, uniqueId, type TopicGroupRequest } from "../../fixtures/data";
-import { card } from "../../pages/card";
 import { expect, test } from "../../fixtures/test";
 
 test.describe("Wnioski o nowe grupy tematyczne", () => {
@@ -26,11 +25,18 @@ test.describe("Wnioski o nowe grupy tematyczne", () => {
       const requester = await newPerson({ alumn: true });
       const request = await requestTopicGroup(requester.api);
       await page.goto("/dashboard/admin/groups");
-      const requestCard = card(page, request.name);
+      // Groups and requests are both cards named after the group; only a request has "Zgłasza".
+      const requestItem = page
+        .getByRole("button", { name: request.name })
+        .filter({ hasText: "Zgłasza" });
 
-      await requestCard.getByRole("button", { name: "Akceptuj" }).click();
+      await requestItem.click();
+      await page
+        .getByRole("dialog", { name: request.name })
+        .getByRole("button", { name: "Akceptuj" })
+        .click();
 
-      await expect(requestCard).toBeHidden();
+      await expect(requestItem).toBeHidden();
       await expect
         .poll(async () => {
           const requests = await requester.api.get<TopicGroupRequest[]>(

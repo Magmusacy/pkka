@@ -1,6 +1,5 @@
 import { storageStatePath } from "../../env";
 import { answerSurvey, closeSurvey, createSurvey, inAnHour } from "../../fixtures/data";
-import { card } from "../../pages/card";
 import { expect, test } from "../../fixtures/test";
 
 // Each test makes its own survey: a person fills a survey only once.
@@ -12,7 +11,7 @@ test.describe("Wypełnianie ankiet", () => {
       const survey = await createSurvey(adminApi, { endsAt: inAnHour() });
       await page.goto("/dashboard/surveys");
 
-      await card(page, survey.title).getByRole("link", { name: "Wypełnij ankietę" }).click();
+      await page.getByRole("link", { name: survey.title }).click();
       await page.getByRole("radio", { name: "Tak" }).check();
       await page.getByRole("textbox", { name: /Co możemy poprawić\?/ }).fill("Nic, było świetnie.");
       await page.getByRole("button", { name: "Wyślij odpowiedzi" }).click();

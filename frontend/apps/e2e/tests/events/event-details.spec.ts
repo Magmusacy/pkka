@@ -24,7 +24,7 @@ test.describe("Strona wydarzenia", () => {
     const event = await createEvent(adminApi, { audience: "PUBLIC" });
     await page.goto(`/events/${event.slug}`);
 
-    await page.getByRole("button", { name: "Zapisz się", exact: true }).click();
+    await page.getByRole("button", { name: "Zaloguj się, aby się zapisać" }).click();
 
     await expect(page).toHaveURL("/login");
   });
@@ -38,6 +38,6 @@ test.describe("Strona wydarzenia", () => {
     await page.goto(`/events/${event.slug}`);
 
     await expect(page.getByRole("link", { name: "Wróć do archiwum" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Zapisz się", exact: true })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Zaloguj się, aby się zapisać" })).toBeHidden();
   });
 });

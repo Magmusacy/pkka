@@ -28,9 +28,9 @@ export class AlumniDirectoryPage {
     await expect(this.page).toHaveURL((url) => url.searchParams.get("q") === query);
   }
 
-  /** "Znaleziono: n" above the results. */
+  /** The "Wyniki" heading above the results, with the number of alumni found beside it. */
   resultCount(count: number): Locator {
-    return this.page.getByText(`Znaleziono: ${count}`, { exact: true });
+    return this.page.getByRole("heading", { level: 2, name: new RegExp(`^Wyniki\\s*${count}$`) });
   }
 
   /** An alumn's card: a link to the profile, named after the alumn among other details. */

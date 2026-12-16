@@ -12,9 +12,7 @@ test.describe("Zapisy na wydarzenia", () => {
     await page.getByRole("button", { name: "Zapisz się", exact: true }).click();
 
     // The toast says the same, so the check stays on the page itself.
-    await expect(
-      page.getByRole("main").getByText("Jesteś zapisany na to wydarzenie."),
-    ).toBeVisible();
+    await expect(page.getByRole("main").getByText("Masz zapis na to wydarzenie.")).toBeVisible();
   });
 
   test("alumn wypisuje się z wydarzenia", async ({ page, api, adminApi }) => {

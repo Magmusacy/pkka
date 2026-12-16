@@ -6,7 +6,7 @@ test.describe("Logowanie", { tag: "@smoke" }, () => {
   test("administrator trafia na listę wniosków", async ({ page }) => {
     await signIn(page, ACCOUNTS.admin);
 
-    await expect(page).toHaveURL("/dashboard/applications");
+    await expect(page).toHaveURL("/dashboard/admin/applications");
   });
 
   test("alumn trafia na swój profil", async ({ page }) => {
