@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowUpRight,
   CalendarDays,
   ClipboardList,
   Inbox,
@@ -22,6 +23,7 @@ import {
   useListAdminApplications,
   useListAdminTopicGroupRequests,
 } from "@pkka/api";
+import { AGH_PRIVACY_NOTICE_URL } from "@pkka/domain";
 import {
   ADMIN_APPLICATIONS_PATH,
   ADMIN_EVENTS_PATH,
@@ -237,6 +239,16 @@ export function DashboardSidebar() {
           })
         )}
       </nav>
+      {/* The mobile strip has no room for it: there it is on the Konto page. */}
+      <a
+        href={AGH_PRIVACY_NOTICE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-muted-foreground hover:text-foreground mt-auto hidden items-center gap-1 px-7 pt-4 pb-6 text-xs hover:underline md:flex"
+      >
+        Ochrona danych osobowych
+        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+      </a>
     </aside>
   );
 }
