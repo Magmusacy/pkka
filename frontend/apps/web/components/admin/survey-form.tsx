@@ -41,6 +41,7 @@ import { DetailBackLink } from "@/components/content/detail-back-link";
 import { PageHeader } from "@/components/content/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { DateTimePicker } from "@/components/ui/date-time-picker";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -276,14 +277,13 @@ export function SurveyForm({ survey }: SurveyFormProps) {
               )}
               <div className="space-y-2">
                 <Label htmlFor="survey-ends-at">Termin zakończenia</Label>
-                <Input
+                <DateTimePicker
                   id="survey-ends-at"
-                  type="datetime-local"
                   value={endsAt}
                   aria-invalid={shownDeadlineIssue !== null}
                   aria-describedby="survey-ends-at-hint"
-                  onChange={(changeEvent) => {
-                    setEndsAt(changeEvent.target.value);
+                  onChange={(next) => {
+                    setEndsAt(next);
                     setShownDeadlineIssue(null);
                   }}
                 />
