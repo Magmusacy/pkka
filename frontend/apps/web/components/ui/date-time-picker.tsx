@@ -63,7 +63,8 @@ export function DateTimePicker({
 
   useEffect(() => {
     if (!open) return;
-    // Wait for the popover to mount before scrolling the chosen hour into view.
+    // Wait for the popover to mount, then scroll the chosen hour (or the usual
+    // evening start for an empty field) into view instead of midnight.
     const frame = requestAnimationFrame(() =>
       selectedSlot.current?.scrollIntoView({ block: "center" }),
     );
@@ -121,7 +122,7 @@ export function DateTimePicker({
                   return (
                     <button
                       key={slot}
-                      ref={active ? selectedSlot : undefined}
+                      ref={slot === (time ?? DEFAULT_TIME) ? selectedSlot : undefined}
                       type="button"
                       aria-pressed={active}
                       onClick={() => {
